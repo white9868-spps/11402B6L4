@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音檔與圖檔互動網頁</title>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            max-width: 1200px;
+        }
+        @media (max-width: 1000px) {
+            .grid-container { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        .item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            line-height: 0;
+        }
+        .item:hover {
+            transform: scale(1.05);
+        }
+        .item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="grid-container">
+    <div class="item" onclick="playSound('s4_1.mp3')"><img src="p4_1.jpg"></div>
+    <div class="item" onclick="playSound('s4_2.mp3')"><img src="p4_2.jpg"></div>
+    <div class="item" onclick="playSound('s4_3.mp3')"><img src="p4_3.jpg"></div>
+    <div class="item" onclick="playSound('s4_4.mp3')"><img src="p4_4.jpg"></div>
+    <div class="item" onclick="playSound('s4_5.mp3')"><img src="p4_5.jpg"></div>
+    <div class="item" onclick="playSound('s4_6.mp3')"><img src="p4_6.jpg"></div>
+    <div class="item" onclick="playSound('s4_7.mp3')"><img src="p4_7.jpg"></div>
+    <div class="item" onclick="playSound('s4_8.mp3')"><img src="p4_8.jpg"></div>
+    <div class="item" onclick="playSound('s4_9.mp3')"><img src="p4_9.jpg"></div>
+    <div class="item" onclick="playSound('s4_10.mp3')"><img src="p4_10.jpg"></div>
+</div>
+
+<script>
+    function playSound(file) {
+        var audio = new Audio(file);
+        audio.play();
+    }
+</script>
+
+</body>
+</html>
